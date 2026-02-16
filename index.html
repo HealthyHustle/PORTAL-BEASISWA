@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Status Beasiswa - Bayu Septiansyah</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 30px;
+        text-align: center;
+        color: white;
+      }
+
+      .header h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .applicant-info {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .applicant-photo {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 36px;
+        font-weight: bold;
+        border: 4px solid #f0f0f0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .applicant-name {
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .applicant-id {
+        font-size: 14px;
+        color: #888;
+      }
+
+      .status-section {
+        background: #fff9e6;
+        border: 2px solid #ffc107;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .status-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .status-value {
+        font-size: 20px;
+        font-weight: bold;
+        color: #f39c12;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .status-icon {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .progress-timeline {
+        margin-top: 25px;
+      }
+
+      .progress-title {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .progress-steps::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #e0e0e0;
+        z-index: 0;
+      }
+
+      .progress-line-fill {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        z-index: 1;
+        width: 50%;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+        position: relative;
+      }
+
+      .step-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        font-size: 12px;
+        color: #666;
+        transition: all 0.3s ease;
+      }
+
+      .step.active .step-circle {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .step.completed .step-circle {
+        background: #27ae60;
+        color: white;
+      }
+
+      .step-label {
+        font-size: 11px;
+        color: #888;
+        text-align: center;
+        max-width: 70px;
+      }
+
+      .step.active .step-label {
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .step.completed .step-label {
+        color: #27ae60;
+      }
+
+      .info-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 25px;
+      }
+
+      .info-box h3 {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .info-box p {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 20px;
+        border-top: 1px solid #eee;
+        color: #888;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎓 Portal Beasiswa</h1>
+        <p>Pengecekan Status Aplikasi Beasiswa</p>
+      </div>
+
+      <div class="content">
+        <div class="applicant-info">
+          <div class="applicant-photo">BS</div>
+          <div class="applicant-name">Bayu Septiansyah</div>
+          <div class="applicant-id">ID Aplikasi: BSW-2024-08921</div>
+        </div>
+
+        <div class="status-section">
+          <div class="status-label">Status Saat Ini</div>
+          <div class="status-value">
+            <span class="status-icon">⏳</span>
+            SEDANG DALAM TAHAP SELEKSI
+          </div>
+        </div>
+
+        <div class="progress-timeline">
+          <div class="progress-title">Proses Seleksi</div>
+          <div class="progress-steps">
+            <div class="progress-line-fill"></div>
+
+            <div class="step completed">
+              <div class="step-circle">✓</div>
+              <div class="step-label">Pendaftaran</div>
+            </div>
+
+            <div class="step active">
+              <div class="step-circle">2</div>
+              <div class="step-label">Seleksi</div>
+            </div>
+
+            <div class="step">
+              <div class="step-circle">3</div>
+              <div class="step-label">Wawancara</div>
+            </div>
+
+            <div class="step">
+              <div class="step-circle">4</div>
+              <div class="step-label">Hasil Akhir</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>📋 Informasi Tambahan</h3>
+          <p>
+            Berkas Anda telah lulus tahap administrasi. Saat ini sedang dalam
+            proses seleksi akademis dan evaluasi oleh tim penilai. Hasil akhir
+            akan diinformasikan melalui email terdaftar.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        © 2024 Portal Beasiswa Indonesia | Last Updated:
+        <span id="lastUpdate"></span>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("lastUpdate").textContent =
+        new Date().toLocaleDateString("id-ID", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+    </script>
+  </body>
+</html>
